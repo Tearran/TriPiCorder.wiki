@@ -14,7 +14,7 @@ wget https://www.buildroot.org/downloads/buildroot-2019.08.tar.gz
 tar xvjf buildroot-2019.08.tar.gz
 cd buildroot-2019.08
 
-## Buildroot initial configuration:
+### Buildroot initial configuration:
 
 make help
 make list-defconfigs
