@@ -1,5 +1,3 @@
-Welcome to the TriPiCorder wiki!
-# PyCorder
 ### Python Sensor Recorder 
 
 PyCorder is intended to be a back end to log and record data in stages.
