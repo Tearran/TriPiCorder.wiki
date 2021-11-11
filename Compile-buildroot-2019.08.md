@@ -1,20 +1,18 @@
-# BuildRoot
-
-Requirements:
+# Requirements:
 
 Raspberry pi zero w
 A PC (with ubuntu 18.04 or higher)
 microSD card
 microSD card reader
 
-## Prepare BUILDROOT
+# Prepare BUILDROOT
 
 ```bash 
 wget https://www.buildroot.org/downloads/buildroot-2019.08.tar.gz
 tar xvjf buildroot-2019.08.tar.gz
 cd buildroot-2019.08
 
-### Buildroot initial configuration:
+## Buildroot initial configuration:
 
 make help
 make list-defconfigs
@@ -64,15 +62,12 @@ make all
 IF no error in output , look in buildroot/output/images/ for sdcardimage.img 
 
 
-# Enabling Wi-Fi
+## Enabling Wi-Fi
+enable the Wi-Fi interface of the Raspberry Pi Zero W, so it will be able to connect to any Wi-Fi network.
+wpa_supplicant
+Create a file, named interfaces in buildroot/board/raspberrypi/ The auto wlan0 will insures that wlan0 is started when ifup -a is run, which is done by the init scripts.
 
 ```bash
-# enable the Wi-Fi interface of the Raspberry Pi Zero W, so it will be able to connect to any Wi-Fi network.
-
-# wpa_supplicant
-# Create a file, named interfaces in buildroot/board/raspberrypi/ The auto wlan0 will insures that wlan0 is started when ifup -a is run, which is done by the init scripts.
-
-
 auto lo
 iface lo inet loopback
 
@@ -89,7 +84,7 @@ iface wlan0 inet dhcp
 
 iface default inet dhcp
 ```
-#wpa_supplicant.conf
+## wpa_supplicant.conf
 
 ```bash
 # Create another file, named wpa_supplicant.conf with wpa_passphrase in buildroot/board/raspberrypi/ (all the other raspberrypi* are symlinks to this folder). It should look like something like this:
@@ -106,6 +101,7 @@ network={
 
 
 ``` post-build.sh ```
+## hotplug
 
 The hotplug helper must be set as mdev and write /etc/mdev.conf file. 
 
@@ -121,21 +117,22 @@ cp board/raspberrypi/interfaces ${TARGET_DIR}/etc/network/interfaces
 cp board/raspberrypi/wpa_supplicant.conf ${TARGET_DIR}/etc/wpa_supplicant.conf
 cp board/raspberrypi/sshd_config ${TARGET_DIR}/etc/ssh/sshd_config
 ```
-Now the sshd config file
+## sshd config file
 
-open/mount your sdimage.img file previously generated and copy /etc/ssh/sshd_config to buildroot/board/raspberrypi/ and add
+open/mount your sdimage.img file previously generated and copy /etc/ssh/sshd_config to buildroot/board/raspberrypi/ 
+
 ```
 PermitRootLogin yes
 PermitEmptyPassword yes
 ```
-then we compile the sdcard
+## Finale compile
 
 ```
 make all
 
 ```
-If no errors 
-
+ 
+If no errors
 you should have a fully working raspberry pi zero w Linux custom image with ssh and wifi also you can add anything to this base build like wiringpi, gpio library, python, etc even qt and Xorg, keyboard support, mouse, etc can be added.
 
 # CREDITS:
