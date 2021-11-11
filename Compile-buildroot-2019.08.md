@@ -16,7 +16,6 @@ cd buildroot-2019.08
 
 make help
 make list-defconfigs
-make 
 
 #  raspberrypi0_defconfig              - Build for raspberrypi0
 #  raspberrypi0w_defconfig             - Build for raspberrypi0w
@@ -32,7 +31,7 @@ make raspberrypi0w_defconfig
 
 make all
 
-# If no errors then continue editing the image to add wifi, bash, ssh,
+# If no errors then continue editing the image to add wifi, bash, ssh, and python3
 
 make menuconfig
 
